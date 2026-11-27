@@ -1,0 +1,13 @@
+compilador
+compilador.exe
+
+*.o
+
+# Arquivos gerados automaticamente pelo Flex e Bison
+lex.yy.c
+parser.tab.c
+parser.tab.h
+parser.output
+
+.vscode/
+*.log
