@@ -1,0 +1,20 @@
+/* programa simples
+   com comentario de varias linhas */
+int x[10];
+
+int soma(int a, int b)
+{
+    return a + b;
+}
+
+void main(void)
+{
+    int i;
+    i = 0;
+    while (i <= 9) {
+        if (i != 5)
+            x[i] = soma(i, 1);
+        i = i + 1;
+    }
+    output(x[0]);
+}

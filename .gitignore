@@ -11,3 +11,4 @@ parser.output
 
 .vscode/
 *.log
+*.exe
