@@ -20,7 +20,8 @@ static TipoDado analisarExpressao(NoAST *no);
 // Imprime erro semantico no formato padronizado e contabiliza
 static void registrarErro(const char *identificador, const char *motivo, int linha)
 {
-    printf("ERRO SEMANTICO: '%s' (%s) - LINHA: %d\n", identificador, motivo, linha);
+    (void)motivo;
+    printf("ERRO SEMANTICO: identificador \"%s\" - LINHA: %d\n", identificador, linha);
     totalErros++;
 }
 
