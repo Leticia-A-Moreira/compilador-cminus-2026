@@ -7,7 +7,7 @@
 # -Wall -Wextra : ativa avisos extras para ajudar a detectar bugs cedo
 # -g : inclui informacoes de depuracao no executavel
 CC = gcc
-CFLAGS = -Wall -Wextra -g
+CFLAGS = -std=gnu99 -Wall -Wextra -g
 TARGET = compilador
 
 # Lista de todos os arquivos-fonte .c que compoem o compilador
