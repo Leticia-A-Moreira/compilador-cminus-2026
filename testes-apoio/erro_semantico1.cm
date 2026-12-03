@@ -1,0 +1,13 @@
+int x;
+
+int soma(int a, int b)
+{
+    return a + b;
+}
+
+void main(void)
+{
+    int y;
+    y = z + 1;
+    x = soma(1);
+}
