@@ -1,0 +1,17 @@
+/* Precedencia de operadores: multiplicacao e divisao antes de soma e
+   subtracao, e uso de parenteses para alterar a ordem de avaliacao. */
+
+void main(void)
+{
+    int a;
+    int b;
+    int c;
+    int r;
+    a = input();
+    b = input();
+    c = input();
+    r = a + b * c - a / b;
+    output(r);
+    r = (a + b) * (c - a);
+    output(r);
+}
