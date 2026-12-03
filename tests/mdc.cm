@@ -1,0 +1,21 @@
+/* Maximo divisor comum por subtracoes sucessivas (algoritmo de Euclides). */
+
+int mdc(int u, int v)
+{
+    int resto;
+    while (v != 0) {
+        resto = u - (u / v) * v;
+        u = v;
+        v = resto;
+    }
+    return u;
+}
+
+void main(void)
+{
+    int a;
+    int b;
+    a = input();
+    b = input();
+    output(mdc(a, b));
+}

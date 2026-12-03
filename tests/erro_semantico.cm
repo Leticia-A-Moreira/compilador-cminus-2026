@@ -1,0 +1,9 @@
+/* Erro semantico proposital: a variavel 'y' e usada sem ter sido declarada.
+   A sintaxe esta correta, mas a regra de declaracao previa e violada.
+   Saida esperada: ERRO SEMANTICO: identificador "y" - LINHA: 7 */
+void main(void)
+{
+    int x;
+    x = y + 1;
+    output(x);
+}

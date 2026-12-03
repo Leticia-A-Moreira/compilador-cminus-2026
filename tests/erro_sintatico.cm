@@ -1,0 +1,9 @@
+/* Erro sintatico proposital: falta o ponto e virgula apos a atribuicao,
+   quebrando a gramatica. Saida esperada: mensagem ERRO SINTATICO indicando
+   o token inesperado na linha do output. */
+void main(void)
+{
+    int x;
+    x = 10
+    output(x);
+}

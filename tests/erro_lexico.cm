@@ -1,0 +1,8 @@
+/* Erro lexico proposital: o caractere '@' nao pertence a linguagem C-.
+   Saida esperada: ERRO LEXICO: "@" - LINHA: 6 */
+void main(void)
+{
+    int x;
+    x = 5 @ 3;
+    output(x);
+}

@@ -12,3 +12,9 @@ parser.output
 .vscode/
 *.log
 *.exe
+
+# Documentacao de apoio (nao faz parte da entrega de codigo)
+docs/
+
+# Material de referencia do ano anterior (nao pertence ao repositorio)
+Compiladores----2025-NAOMEXE-COMPIALDOR/

@@ -1,0 +1,43 @@
+/* Ordenacao de um vetor de inteiros pelo metodo da selecao. */
+
+int v[10];
+
+void ordena(int n)
+{
+    int i;
+    int j;
+    int menor;
+    int troca;
+    i = 0;
+    while (i < n - 1) {
+        menor = i;
+        j = i + 1;
+        while (j < n) {
+            if (v[j] < v[menor])
+                menor = j;
+            j = j + 1;
+        }
+        troca = v[i];
+        v[i] = v[menor];
+        v[menor] = troca;
+        i = i + 1;
+    }
+}
+
+void main(void)
+{
+    int i;
+    int tamanho;
+    tamanho = 10;
+    i = 0;
+    while (i < tamanho) {
+        v[i] = input();
+        i = i + 1;
+    }
+    ordena(tamanho);
+    i = 0;
+    while (i < tamanho) {
+        output(v[i]);
+        i = i + 1;
+    }
+}
