@@ -1,0 +1,5 @@
+int v[];
+
+void main(void)
+{
+}

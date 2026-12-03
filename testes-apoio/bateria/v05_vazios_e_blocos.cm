@@ -1,0 +1,22 @@
+int dobro(int n)
+{
+    return n * 2;
+}
+
+void nada(void)
+{
+    ;
+    return;
+}
+
+void main(void)
+{
+    int x;
+    {
+        int y;
+        y = 1;
+        x = dobro(y);
+    }
+    nada();
+    output(x);
+}

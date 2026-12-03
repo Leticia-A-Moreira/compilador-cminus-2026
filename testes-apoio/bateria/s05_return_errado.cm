@@ -1,0 +1,8 @@
+int f(void)
+{
+    return;
+}
+void main(void)
+{
+    return 1;
+}

@@ -1,0 +1,5 @@
+int x;
+/* comentario que nunca fecha
+void main(void)
+{
+}

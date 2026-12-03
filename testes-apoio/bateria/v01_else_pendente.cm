@@ -1,0 +1,12 @@
+int a;
+
+void main(void)
+{
+    a = 3;
+    if (a > 1)
+        if (a > 2)
+            a = 1;
+        else
+            a = 2;
+    output(a);
+}

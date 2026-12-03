@@ -1,0 +1,7 @@
+int v[3];
+
+void main(void)
+{
+    int x;
+    x = v;
+}
