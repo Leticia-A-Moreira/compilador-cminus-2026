@@ -19,6 +19,11 @@
 #include <string.h>
 #include "parser.tab.h"
 
+/* A cada token reconhecido, informa ao parser em que linha ele esta (o parser
+ * usa isso, via @1, @2..., para preencher a linha dos nos da AST e dos erros).
+ * Os tokens nunca contem '\n', entao primeira e ultima linha coincidem. */
+#define YY_USER_ACTION  yylloc.first_line = yylloc.last_line = yylineno;
+
 /* Linha em que o comentario atual foi aberto (para reportar comentario sem fim) */
 static int linhaInicioComentario = 0;
 

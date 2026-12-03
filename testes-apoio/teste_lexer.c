@@ -15,12 +15,6 @@ extern FILE *yyin;
 extern int   yylineno;
 int yylex(void);
 
-/* O parser.tab.c exige que alguem defina yyerror; aqui nao sera chamada. */
-void yyerror(const char *msg)
-{
-    fprintf(stderr, "%s\n", msg);
-}
-
 static const char *nomeToken(int t)
 {
     switch (t)
