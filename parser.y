@@ -191,6 +191,7 @@ composto_decl
 /* ---- 11. Declaracoes locais (podem ser vazias) ---- */
 local_declaracoes
     : local_declaracoes var_declaracao  { $$ = adicionarIrmao($1, $2); }
+    | local_declaracoes error PONTOVIRG { yyerrok; $$ = $1; }
     | /* vazio */                       { $$ = NULL; }
     ;
 
