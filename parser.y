@@ -96,6 +96,10 @@ static void copiarNome(NoAST *no, char *id)
 %type <no>   iteracao_decl retorno_decl expressao var simples_expressao
 %type <no>   soma_expressao termo fator ativacao args arg_lista
 
+/* Conflito shift/reduce conhecido e intencional: ao ver 'error' logo apos as
+ * declaracoes locais, o parser DESLOCA (recupera o erro dentro do bloco) em vez
+ * de reduzir a lista de comandos vazia. O Bison ja escolhe o deslocamento. */
+%expect 1
 %start programa
 
 %%
