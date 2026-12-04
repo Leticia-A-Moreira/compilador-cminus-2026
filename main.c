@@ -13,7 +13,7 @@
  * Em qualquer erro (lexico, sintatico ou semantico) a compilacao e interrompida
  * antes da fase seguinte.
  *
- * Uso:  compilador programa.cm
+ * Uso:  compilador [programa.cm]
  *
  * Para compilar SEM o gerador de codigo (enquanto o quad.c nao existe), use
  * -DSEM_QUAD; neste caso so a tabela de simbolos e a AST sao impressas.
@@ -41,23 +41,31 @@ static void imprimirCabecalho(const char *titulo)
 
 int main(int argc, char **argv)
 {
-    if (argc != 2)
+    if (argc > 2)
     {
-        fprintf(stderr, "Uso: %s programa.cm\n", argv[0]);
+        fprintf(stderr, "Uso: %s [programa.cm]\n", argv[0]);
         return 1;
     }
 
-    yyin = fopen(argv[1], "r");
-    if (yyin == NULL)
+    if (argc == 2)
     {
-        fprintf(stderr, "Nao foi possivel abrir '%s'\n", argv[1]);
-        return 1;
+        yyin = fopen(argv[1], "r");
+        if (yyin == NULL)
+        {
+            fprintf(stderr, "Nao foi possivel abrir '%s'\n", argv[1]);
+            return 1;
+        }
+    }
+    else
+    {
+        yyin = stdin;
     }
 
     /* ---- Fase 1: lexica + sintatica ----
      * Um erro lexico encerra o programa dentro do proprio scanner. */
     int resultado = yyparse();
-    fclose(yyin);
+    if (argc == 2)
+        fclose(yyin);
 
     /* yyparse pode devolver 0 mesmo depois de se recuperar de erros, por isso
      * tambem conferimos o contador. */

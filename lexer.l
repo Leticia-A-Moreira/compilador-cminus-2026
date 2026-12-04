@@ -44,9 +44,9 @@ static void erroLexico(const char *lexema, int linha)
  * marcadas com <COMENTARIO> valem. */
 %x COMENTARIO
 
-/* Conforme o Apendice A do Louden: identificador = apenas letras;
- * numero = sequencia de digitos. */
-LETRA   [a-zA-Z]
+/* Identificador: letra ou '_' no inicio, seguido de letras, digitos ou '_'.
+ * A regra ampliada e necessaria para nomes como if1 e my_if_var. */
+ID      [a-zA-Z_][a-zA-Z_0-9]*
 DIGITO  [0-9]
 
 %%
@@ -71,6 +71,7 @@ DIGITO  [0-9]
 "+"         { return SOMA; }
 "-"         { return SUBT; }
 "*"         { return MULT; }
+"//"[^\r\n]* { /* comentario de linha: ignora ate a quebra */ }
 "/"         { return DIV; }
 "<"         { return MENOR; }
 ">"         { return MAIOR; }
@@ -86,9 +87,11 @@ DIGITO  [0-9]
 "{"         { return ACHAVE; }
 "}"         { return FCHAVE; }
 
- /* ---- Numeros e identificadores ---- */
+ /* ---- Numeros e identificadores ----
+  * Um numero seguido de letras/_ e um lexema malformado, nao dois tokens. */
+{DIGITO}+[a-zA-Z_][a-zA-Z_0-9]* { erroLexico(yytext, yylineno); }
 {DIGITO}+   { yylval.num = atoi(yytext); return NUM; }
-{LETRA}+    { yylval.id = strdup(yytext);  return ID; }
+{ID}        { yylval.id = strdup(yytext);  return ID; }
 
  /* ---- Comentarios: abre com barra-asterisco e fecha com asterisco-barra.
   * Podem ocupar varias linhas; o yylineno continua contando dentro deles. ---- */
@@ -102,6 +105,8 @@ DIGITO  [0-9]
 [ \t\r\n]+  { /* ignora */ }
 
  /* ---- Qualquer outro caractere nao pertence a linguagem: erro lexico ---- */
+ /* Agrupa bytes UTF-8 para que o lexema invalido seja impresso completo. */
+[\x80-\xFF]+ { erroLexico(yytext, yylineno); }
 .           { erroLexico(yytext, yylineno); }
 
 %%
