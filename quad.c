@@ -68,6 +68,10 @@ static const char *textoOperador(TipoOperador op)
 
 static void gerarComando(NoAST *no);
 
+static const char *nomeVar(const NoAST *no)
+{
+    return (no->alias[0] != '\0') ? no->alias : no->nome;
+}
 // Avalia uma expressao, emite as instrucoes necessarias e devolve o
 // operando (nome de variavel, literal ou temporario) com o resultado.
 static void gerarExpressao(NoAST *no, char *destino)
@@ -85,7 +89,7 @@ static void gerarExpressao(NoAST *no, char *destino)
         break;
 
     case EXP_VAR:
-        snprintf(destino, TAM_OPERANDO, "%s", no->nome);
+        snprintf(destino, TAM_OPERANDO, "%s", nomeVar(no));
         break;
 
     case EXP_VETOR:
@@ -93,7 +97,7 @@ static void gerarExpressao(NoAST *no, char *destino)
         char indice[TAM_OPERANDO];
         char acesso[TAM_OPERANDO * 4];
         gerarExpressao(no->filhos[0], indice);
-        snprintf(acesso, sizeof(acesso), "%s[%s]", no->nome, indice);
+        snprintf(acesso, sizeof(acesso), "%s[%s]", nomeVar(no), indice);
         char *t = novoTemp();
         emitir("=", t, acesso, "");
         snprintf(destino, TAM_OPERANDO, "%s", t);
@@ -158,12 +162,12 @@ static void gerarExpressao(NoAST *no, char *destino)
             char indice[TAM_OPERANDO];
             char acesso[TAM_OPERANDO * 4];
             gerarExpressao(alvo->filhos[0], indice);
-            snprintf(acesso, sizeof(acesso), "%s[%s]", alvo->nome, indice);
+            snprintf(acesso, sizeof(acesso), "%s[%s]", nomeVar(alvo), indice);
             emitir("=", acesso, valor, "");
         }
         else if (alvo != NULL)
         {
-            emitir("=", alvo->nome, valor, "");
+            emitir("=", nomeVar(alvo), valor, "");
         }
         snprintf(destino, TAM_OPERANDO, "%s", valor);
         break;

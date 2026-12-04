@@ -7,7 +7,13 @@
 #include "analyze.h"
 #include "symtab.h"
 
-static char escopoAtual[TAM_NOME];
+#define MAX_PROFUNDIDADE 64
+
+static char escopoAtual[TAM_ESCOPO];                 
+static char pilhaEscopos[MAX_PROFUNDIDADE][TAM_ESCOPO];
+static int  topoPilha;
+static int  contadorBlocos;
+static char nomeFuncaoAtual[TAM_NOME];
 static TipoDado tipoRetornoAtual;
 static int totalErros;
 
@@ -16,6 +22,51 @@ static void analisarLista(NoAST *no);
 static void analisarDeclaracao(NoAST *no);
 static void analisarComando(NoAST *no);
 static TipoDado analisarExpressao(NoAST *no);
+
+/* Empilha um escopo novo e o torna o atual. */
+static void entrarEscopo(const char *nome)
+{
+    if (topoPilha + 1 < MAX_PROFUNDIDADE) {
+        topoPilha++;
+    }
+    snprintf(pilhaEscopos[topoPilha], TAM_ESCOPO, "%s", nome);
+    snprintf(escopoAtual, TAM_ESCOPO, "%s", nome);
+}
+
+/* Desempilha o escopo atual (os simbolos continuam na tabela p/ impressao). */
+static void sairEscopo(void)
+{
+    if (topoPilha > 0) {
+        topoPilha--;
+    }
+    snprintf(escopoAtual, TAM_ESCOPO, "%s", pilhaEscopos[topoPilha]);
+}
+
+/* Busca um nome do escopo mais interno para o mais externo (ate "global"). */
+static Simbolo *buscarVisivel(const char *nome)
+{
+    int i;
+    Simbolo *s;
+
+    for (i = topoPilha; i >= 0; i--) {
+        s = buscarNoEscopo(nome, pilhaEscopos[i]);
+        if (s != NULL) {
+            return s;
+        }
+    }
+    return NULL;
+}
+
+static void definirAlias(NoAST *no, const Simbolo *simb)
+{
+    const char *ponto = strchr(simb->escopo, '.');
+
+    if (ponto != NULL) {
+        snprintf(no->alias, TAM_ALIAS, "%s.%s", simb->nome, ponto + 1);
+    } else {
+        no->alias[0] = '\0';
+    }
+}
 
 // Imprime erro semantico no formato padronizado e contabiliza
 static void registrarErro(const char *identificador, const char *motivo, int linha)
@@ -44,11 +95,12 @@ static void analisarDeclaracao(NoAST *no)
                 registrarErro(no->nome, "identificador ja declarado neste escopo", no->numLinha);
                 return;
             }
-            inserirSimbolo(no->nome,
-                           escopoAtual,
-                           (no->subtipo.decl == DECL_VETOR) ? SIMB_VETOR : SIMB_VAR,
-                           no->tipoDado,
-                           no->numLinha);
+            existente = inserirSimbolo(no->nome,
+                                       escopoAtual,
+                                       (no->subtipo.decl == DECL_VETOR) ? SIMB_VETOR : SIMB_VAR,
+                                       no->tipoDado,
+                                       no->numLinha);
+            definirAlias(no, existente);
             break;
 
         case DECL_FUNCAO:
@@ -71,14 +123,18 @@ static void analisarDeclaracao(NoAST *no)
             funcSimb->numParams = idxParam;
 
             // Entra no escopo da funcao
-            snprintf(escopoAtual, TAM_NOME, "%s", no->nome);
+            snprintf(nomeFuncaoAtual, TAM_NOME, "%s", no->nome);
+            contadorBlocos = 0;
+            entrarEscopo(no->nome);
             tipoRetornoAtual = no->tipoDado;
 
-            // Analisa os parametros e o corpo (bloco)
             analisarLista(no->filhos[0]);
-            analisarLista(no->filhos[1]);
+            if (no->filhos[1] != NULL) {
+                analisarLista(no->filhos[1]->filhos[0]);
+                analisarLista(no->filhos[1]->filhos[1]);
+            }
 
-            snprintf(escopoAtual, TAM_NOME, "global");
+            sairEscopo();
             tipoRetornoAtual = TIPO_VOID;
             break;
 
@@ -108,10 +164,17 @@ static void analisarComando(NoAST *no)
     TipoDado tipoRet;
 
     switch (no->subtipo.cmd) {
-        case CMD_BLOCO:
+        case CMD_BLOCO: {
+            char nomeBloco[TAM_ESCOPO];
+
+            contadorBlocos++;
+            snprintf(nomeBloco, TAM_ESCOPO, "%s.%d", nomeFuncaoAtual, contadorBlocos);
+            entrarEscopo(nomeBloco);
             analisarLista(no->filhos[0]);
             analisarLista(no->filhos[1]);
+            sairEscopo();
             break;
+        }
 
         case CMD_IF:
             tipoCond = analisarExpressao(no->filhos[0]);
@@ -168,11 +231,12 @@ static TipoDado analisarExpressao(NoAST *no)
             return TIPO_INT;
 
         case EXP_VAR:
-            simb = buscarSimbolo(no->nome, escopoAtual);
+            simb = buscarVisivel(no->nome);
             if (simb == NULL) {
                 registrarErro(no->nome, "variavel nao declarada", no->numLinha);
                 return TIPO_INT;
             }
+            definirAlias(no, simb);
             if (simb->categoria == SIMB_FUNCAO) {
                 registrarErro(no->nome, "funcao usada como variavel", no->numLinha);
                 return TIPO_VOID;
@@ -185,12 +249,13 @@ static TipoDado analisarExpressao(NoAST *no)
             return simb->tipoDado;
 
         case EXP_VETOR:
-            simb = buscarSimbolo(no->nome, escopoAtual);
+            simb = buscarVisivel(no->nome);
             if (simb == NULL) {
                 registrarErro(no->nome, "vetor nao declarado", no->numLinha);
             } else if (simb->categoria != SIMB_VETOR) {
                 registrarErro(no->nome, "identificador nao e um vetor", no->numLinha);
             } else {
+                definirAlias(no, simb);
                 adicionarLinha(simb, no->numLinha);
             }
 
@@ -235,12 +300,13 @@ static TipoDado analisarExpressao(NoAST *no)
             while (arg != NULL) {
                 if (i < simb->numParams && simb->paramEhVetor[i] == 1) {
                     if (arg->categoria == NO_EXPRESSAO && arg->subtipo.exp == EXP_VAR) {
-                        Simbolo *argSimb = buscarSimbolo(arg->nome, escopoAtual);
+                        Simbolo *argSimb = buscarVisivel(arg->nome);
                         if (argSimb == NULL) {
                             registrarErro(arg->nome, "vetor nao declarado na chamada", arg->numLinha);
                         } else if (argSimb->categoria != SIMB_VETOR) {
                             registrarErro(arg->nome, "parametro espera um vetor", arg->numLinha);
                         } else {
+                            definirAlias(arg, argSimb);
                             adicionarLinha(argSimb, arg->numLinha);
                         }
                     } else {
@@ -310,7 +376,11 @@ static void verificarMain(NoAST *raiz)
 
 int analisarSemantica(NoAST *raiz)
 {
-    snprintf(escopoAtual, TAM_NOME, "global");
+    snprintf(escopoAtual, TAM_ESCOPO, "global");
+    snprintf(pilhaEscopos[0], TAM_ESCOPO, "global");
+    topoPilha = 0;
+    contadorBlocos = 0;
+    nomeFuncaoAtual[0] = '\0';
     tipoRetornoAtual = TIPO_VOID;
     totalErros = 0;
 

@@ -106,7 +106,7 @@ Simbolo *inserirSimbolo(const char *nome, const char *escopo, CategoriaSimbolo c
     }
 
     snprintf(novo->nome, TAM_NOME, "%s", nome);
-    snprintf(novo->escopo, TAM_NOME, "%s", escopo);
+    snprintf(novo->escopo, TAM_ESCOPO, "%s", escopo);
     novo->categoria = categoria;
     novo->tipoDado = tipoDado;
     novo->numParams = 0;
