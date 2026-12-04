@@ -13,6 +13,7 @@
 
 #define TAM_TABELA 211
 #define MAX_PARAMS 32
+#define TAM_ESCOPO (TAM_NOME + 16)
 
 typedef enum {
     SIMB_VAR,
@@ -29,7 +30,7 @@ typedef struct NoLinha {
 // Registro de um identificador na tabela de simbolos
 typedef struct Simbolo {
     char nome[TAM_NOME];
-    char escopo[TAM_NOME];
+    char escopo[TAM_ESCOPO];
     CategoriaSimbolo categoria;
     TipoDado tipoDado;
     int numParams;

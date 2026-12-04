@@ -24,6 +24,7 @@
 
 #define MAX_FILHOS 3 // a condicao, oq fazer se for verdadeiro e oq fazer se for falso
 #define TAM_NOME 64
+#define TAM_ALIAS (TAM_NOME + 16)
  
 // regra 5 do Apendice A do livro base
 typedef enum {
@@ -95,6 +96,7 @@ typedef struct NoAST {
     int numLinha;
     TipoDado tipoDado;
     char nome[TAM_NOME];
+    char alias[TAM_ALIAS];
     int valor;
     TipoOperador operador;
 } NoAST;
