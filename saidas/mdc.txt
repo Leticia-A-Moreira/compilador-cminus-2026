@@ -1,0 +1,88 @@
+
+==================== TABELA DE SIMBOLOS ====================
+Nome             Escopo         Categoria    Tipo     Linhas
+------------------------------------------------------------
+resto            mdc            variavel     int      5, 7, 9
+b                main           variavel     int      17, 19, 20
+main             global         funcao       void     14
+mdc              global         funcao       int      3, 20
+a                main           variavel     int      16, 18, 20
+output           global         funcao       void     20
+input            global         funcao       int      18, 19
+u                mdc            variavel     int      3, 7, 8, 11
+v                mdc            variavel     int      3, 6, 7, 8, 9
+============================================================
+
+==================== AST ====================
+Declaracao Funcao: int mdc  (linha 3)
+  Parametro: int u  (linha 3)
+  Parametro: int v  (linha 3)
+  Bloco  (linha 4)
+    Declaracao Var: int resto  (linha 5)
+    While  (linha 6)
+      Op: !=  (linha 6)
+        Var: v  (linha 6)
+        Num: 0  (linha 6)
+      Bloco  (linha 6)
+        Atribuicao  (linha 7)
+          Var: resto  (linha 7)
+          Op: -  (linha 7)
+            Var: u  (linha 7)
+            Op: *  (linha 7)
+              Op: /  (linha 7)
+                Var: u  (linha 7)
+                Var: v  (linha 7)
+              Var: v  (linha 7)
+        Atribuicao  (linha 8)
+          Var: u  (linha 8)
+          Var: v  (linha 8)
+        Atribuicao  (linha 9)
+          Var: v  (linha 9)
+          Var: resto  (linha 9)
+    Return  (linha 11)
+      Var: u  (linha 11)
+Declaracao Funcao: void main  (linha 14)
+  Bloco  (linha 15)
+    Declaracao Var: int a  (linha 16)
+    Declaracao Var: int b  (linha 17)
+    Atribuicao  (linha 18)
+      Var: a  (linha 18)
+      Chamada: input  (linha 18)
+    Atribuicao  (linha 19)
+      Var: b  (linha 19)
+      Chamada: input  (linha 19)
+    Chamada: output  (linha 20)
+      Chamada: mdc  (linha 20)
+        Var: a  (linha 20)
+        Var: b  (linha 20)
+
+==================== CODIGO INTERMEDIARIO (3 ENDERECOS) ====================
+Codigo Intermediario (tres enderecos):
+
+  0  func mdc:
+  1  param_decl u
+  2  param_decl v
+  3  L1:
+  4  t1 = v != 0
+  5  if_false t1 goto L2
+  6  t2 = u / v
+  7  t3 = t2 * v
+  8  t4 = u - t3
+  9  resto = t4
+ 10  u = v
+ 11  v = resto
+ 12  goto L1
+ 13  L2:
+ 14  return u
+ 15  end_func mdc
+ 16  func main:
+ 17  t5 = input
+ 18  a = t5
+ 19  t6 = input
+ 20  b = t6
+ 21  param a
+ 22  param b
+ 23  t7 = call mdc, 2
+ 24  output t7
+ 25  end_func main
+

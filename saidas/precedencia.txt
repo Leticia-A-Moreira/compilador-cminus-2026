@@ -1,0 +1,77 @@
+
+==================== TABELA DE SIMBOLOS ====================
+Nome             Escopo         Categoria    Tipo     Linhas
+------------------------------------------------------------
+c                main           variavel     int      8, 12, 13, 15
+b                main           variavel     int      7, 11, 13, 15
+r                main           variavel     int      9, 13, 14, 15, 16
+main             global         funcao       void     4
+a                main           variavel     int      6, 10, 13, 15
+output           global         funcao       void     14, 16
+input            global         funcao       int      10, 11, 12
+============================================================
+
+==================== AST ====================
+Declaracao Funcao: void main  (linha 4)
+  Bloco  (linha 5)
+    Declaracao Var: int a  (linha 6)
+    Declaracao Var: int b  (linha 7)
+    Declaracao Var: int c  (linha 8)
+    Declaracao Var: int r  (linha 9)
+    Atribuicao  (linha 10)
+      Var: a  (linha 10)
+      Chamada: input  (linha 10)
+    Atribuicao  (linha 11)
+      Var: b  (linha 11)
+      Chamada: input  (linha 11)
+    Atribuicao  (linha 12)
+      Var: c  (linha 12)
+      Chamada: input  (linha 12)
+    Atribuicao  (linha 13)
+      Var: r  (linha 13)
+      Op: -  (linha 13)
+        Op: +  (linha 13)
+          Var: a  (linha 13)
+          Op: *  (linha 13)
+            Var: b  (linha 13)
+            Var: c  (linha 13)
+        Op: /  (linha 13)
+          Var: a  (linha 13)
+          Var: b  (linha 13)
+    Chamada: output  (linha 14)
+      Var: r  (linha 14)
+    Atribuicao  (linha 15)
+      Var: r  (linha 15)
+      Op: *  (linha 15)
+        Op: +  (linha 15)
+          Var: a  (linha 15)
+          Var: b  (linha 15)
+        Op: -  (linha 15)
+          Var: c  (linha 15)
+          Var: a  (linha 15)
+    Chamada: output  (linha 16)
+      Var: r  (linha 16)
+
+==================== CODIGO INTERMEDIARIO (3 ENDERECOS) ====================
+Codigo Intermediario (tres enderecos):
+
+  0  func main:
+  1  t1 = input
+  2  a = t1
+  3  t2 = input
+  4  b = t2
+  5  t3 = input
+  6  c = t3
+  7  t4 = b * c
+  8  t5 = a + t4
+  9  t6 = a / b
+ 10  t7 = t5 - t6
+ 11  r = t7
+ 12  output r
+ 13  t8 = a + b
+ 14  t9 = c - a
+ 15  t10 = t8 * t9
+ 16  r = t10
+ 17  output r
+ 18  end_func main
+

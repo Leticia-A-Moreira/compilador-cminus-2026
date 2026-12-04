@@ -1,0 +1,56 @@
+
+==================== TABELA DE SIMBOLOS ====================
+Nome             Escopo         Categoria    Tipo     Linhas
+------------------------------------------------------------
+main             global         funcao       void     3
+output           global         funcao       void     8, 11, 13
+input            global         funcao       int      6
+n                main           variavel     int      5, 6, 7, 10
+============================================================
+
+==================== AST ====================
+Declaracao Funcao: void main  (linha 3)
+  Bloco  (linha 4)
+    Declaracao Var: int n  (linha 5)
+    Atribuicao  (linha 6)
+      Var: n  (linha 6)
+      Chamada: input  (linha 6)
+    If  (linha 7)
+      Op: <  (linha 7)
+        Var: n  (linha 7)
+        Num: 0  (linha 7)
+      Chamada: output  (linha 8)
+        Op: -  (linha 8)
+          Num: 0  (linha 8)
+          Num: 1  (linha 8)
+      If  (linha 10)
+        Op: ==  (linha 10)
+          Var: n  (linha 10)
+          Num: 0  (linha 10)
+        Chamada: output  (linha 11)
+          Num: 0  (linha 11)
+        Chamada: output  (linha 13)
+          Num: 1  (linha 13)
+
+==================== CODIGO INTERMEDIARIO (3 ENDERECOS) ====================
+Codigo Intermediario (tres enderecos):
+
+  0  func main:
+  1  t1 = input
+  2  n = t1
+  3  t2 = n < 0
+  4  if_false t2 goto L1
+  5  t3 = 0 - 1
+  6  output t3
+  7  goto L2
+  8  L1:
+  9  t4 = n == 0
+ 10  if_false t4 goto L3
+ 11  output 0
+ 12  goto L4
+ 13  L3:
+ 14  output 1
+ 15  L4:
+ 16  L2:
+ 17  end_func main
+

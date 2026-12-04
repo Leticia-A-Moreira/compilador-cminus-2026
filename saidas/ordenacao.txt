@@ -1,0 +1,187 @@
+
+==================== TABELA DE SIMBOLOS ====================
+Nome             Escopo         Categoria    Tipo     Linhas
+------------------------------------------------------------
+ordena           global         funcao       void     5, 37
+v                global         vetor        int      3, 16, 20, 21, 22, 34, 40
+menor            ordena         variavel     int      9, 13, 16, 17, 21, 22
+j                ordena         variavel     int      8, 14, 15, 16, 17, 18
+tamanho          main           variavel     int      30, 31, 33, 37, 39
+main             global         funcao       void     27
+i                main           variavel     int      29, 32, 33, 34, 35, 38, 39, 40, 41
+output           global         funcao       void     40
+n                ordena         variavel     int      5, 12, 15
+input            global         funcao       int      34
+i                ordena         variavel     int      7, 11, 12, 13, 14, 20, 21, 23
+troca            ordena         variavel     int      10, 20, 22
+============================================================
+
+==================== AST ====================
+Declaracao Vetor: int v[10]  (linha 3)
+Declaracao Funcao: void ordena  (linha 5)
+  Parametro: int n  (linha 5)
+  Bloco  (linha 6)
+    Declaracao Var: int i  (linha 7)
+    Declaracao Var: int j  (linha 8)
+    Declaracao Var: int menor  (linha 9)
+    Declaracao Var: int troca  (linha 10)
+    Atribuicao  (linha 11)
+      Var: i  (linha 11)
+      Num: 0  (linha 11)
+    While  (linha 12)
+      Op: <  (linha 12)
+        Var: i  (linha 12)
+        Op: -  (linha 12)
+          Var: n  (linha 12)
+          Num: 1  (linha 12)
+      Bloco  (linha 12)
+        Atribuicao  (linha 13)
+          Var: menor  (linha 13)
+          Var: i  (linha 13)
+        Atribuicao  (linha 14)
+          Var: j  (linha 14)
+          Op: +  (linha 14)
+            Var: i  (linha 14)
+            Num: 1  (linha 14)
+        While  (linha 15)
+          Op: <  (linha 15)
+            Var: j  (linha 15)
+            Var: n  (linha 15)
+          Bloco  (linha 15)
+            If  (linha 16)
+              Op: <  (linha 16)
+                Vetor: v[]  (linha 16)
+                  Var: j  (linha 16)
+                Vetor: v[]  (linha 16)
+                  Var: menor  (linha 16)
+              Atribuicao  (linha 17)
+                Var: menor  (linha 17)
+                Var: j  (linha 17)
+            Atribuicao  (linha 18)
+              Var: j  (linha 18)
+              Op: +  (linha 18)
+                Var: j  (linha 18)
+                Num: 1  (linha 18)
+        Atribuicao  (linha 20)
+          Var: troca  (linha 20)
+          Vetor: v[]  (linha 20)
+            Var: i  (linha 20)
+        Atribuicao  (linha 21)
+          Vetor: v[]  (linha 21)
+            Var: i  (linha 21)
+          Vetor: v[]  (linha 21)
+            Var: menor  (linha 21)
+        Atribuicao  (linha 22)
+          Vetor: v[]  (linha 22)
+            Var: menor  (linha 22)
+          Var: troca  (linha 22)
+        Atribuicao  (linha 23)
+          Var: i  (linha 23)
+          Op: +  (linha 23)
+            Var: i  (linha 23)
+            Num: 1  (linha 23)
+Declaracao Funcao: void main  (linha 27)
+  Bloco  (linha 28)
+    Declaracao Var: int i  (linha 29)
+    Declaracao Var: int tamanho  (linha 30)
+    Atribuicao  (linha 31)
+      Var: tamanho  (linha 31)
+      Num: 10  (linha 31)
+    Atribuicao  (linha 32)
+      Var: i  (linha 32)
+      Num: 0  (linha 32)
+    While  (linha 33)
+      Op: <  (linha 33)
+        Var: i  (linha 33)
+        Var: tamanho  (linha 33)
+      Bloco  (linha 33)
+        Atribuicao  (linha 34)
+          Vetor: v[]  (linha 34)
+            Var: i  (linha 34)
+          Chamada: input  (linha 34)
+        Atribuicao  (linha 35)
+          Var: i  (linha 35)
+          Op: +  (linha 35)
+            Var: i  (linha 35)
+            Num: 1  (linha 35)
+    Chamada: ordena  (linha 37)
+      Var: tamanho  (linha 37)
+    Atribuicao  (linha 38)
+      Var: i  (linha 38)
+      Num: 0  (linha 38)
+    While  (linha 39)
+      Op: <  (linha 39)
+        Var: i  (linha 39)
+        Var: tamanho  (linha 39)
+      Bloco  (linha 39)
+        Chamada: output  (linha 40)
+          Vetor: v[]  (linha 40)
+            Var: i  (linha 40)
+        Atribuicao  (linha 41)
+          Var: i  (linha 41)
+          Op: +  (linha 41)
+            Var: i  (linha 41)
+            Num: 1  (linha 41)
+
+==================== CODIGO INTERMEDIARIO (3 ENDERECOS) ====================
+Codigo Intermediario (tres enderecos):
+
+  0  func ordena:
+  1  param_decl n
+  2  i = 0
+  3  L1:
+  4  t1 = n - 1
+  5  t2 = i < t1
+  6  if_false t2 goto L2
+  7  menor = i
+  8  t3 = i + 1
+  9  j = t3
+ 10  L3:
+ 11  t4 = j < n
+ 12  if_false t4 goto L4
+ 13  t5 = v[j]
+ 14  t6 = v[menor]
+ 15  t7 = t5 < t6
+ 16  if_false t7 goto L5
+ 17  menor = j
+ 18  L5:
+ 19  t8 = j + 1
+ 20  j = t8
+ 21  goto L3
+ 22  L4:
+ 23  t9 = v[i]
+ 24  troca = t9
+ 25  t10 = v[menor]
+ 26  v[i] = t10
+ 27  v[menor] = troca
+ 28  t11 = i + 1
+ 29  i = t11
+ 30  goto L1
+ 31  L2:
+ 32  end_func ordena
+ 33  func main:
+ 34  tamanho = 10
+ 35  i = 0
+ 36  L6:
+ 37  t12 = i < tamanho
+ 38  if_false t12 goto L7
+ 39  t13 = input
+ 40  v[i] = t13
+ 41  t14 = i + 1
+ 42  i = t14
+ 43  goto L6
+ 44  L7:
+ 45  param tamanho
+ 46  t15 = call ordena, 1
+ 47  i = 0
+ 48  L8:
+ 49  t16 = i < tamanho
+ 50  if_false t16 goto L9
+ 51  t17 = v[i]
+ 52  output t17
+ 53  t18 = i + 1
+ 54  i = t18
+ 55  goto L8
+ 56  L9:
+ 57  end_func main
+

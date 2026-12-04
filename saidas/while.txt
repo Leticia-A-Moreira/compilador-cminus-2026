@@ -1,0 +1,65 @@
+
+==================== TABELA DE SIMBOLOS ====================
+Nome             Escopo         Categoria    Tipo     Linhas
+------------------------------------------------------------
+main             global         funcao       void     3
+i                main           variavel     int      7, 10, 11, 12, 13
+output           global         funcao       void     15
+input            global         funcao       int      8
+n                main           variavel     int      5, 8, 11
+soma             main           variavel     int      6, 9, 12, 15
+============================================================
+
+==================== AST ====================
+Declaracao Funcao: void main  (linha 3)
+  Bloco  (linha 4)
+    Declaracao Var: int n  (linha 5)
+    Declaracao Var: int soma  (linha 6)
+    Declaracao Var: int i  (linha 7)
+    Atribuicao  (linha 8)
+      Var: n  (linha 8)
+      Chamada: input  (linha 8)
+    Atribuicao  (linha 9)
+      Var: soma  (linha 9)
+      Num: 0  (linha 9)
+    Atribuicao  (linha 10)
+      Var: i  (linha 10)
+      Num: 1  (linha 10)
+    While  (linha 11)
+      Op: <=  (linha 11)
+        Var: i  (linha 11)
+        Var: n  (linha 11)
+      Bloco  (linha 11)
+        Atribuicao  (linha 12)
+          Var: soma  (linha 12)
+          Op: +  (linha 12)
+            Var: soma  (linha 12)
+            Var: i  (linha 12)
+        Atribuicao  (linha 13)
+          Var: i  (linha 13)
+          Op: +  (linha 13)
+            Var: i  (linha 13)
+            Num: 1  (linha 13)
+    Chamada: output  (linha 15)
+      Var: soma  (linha 15)
+
+==================== CODIGO INTERMEDIARIO (3 ENDERECOS) ====================
+Codigo Intermediario (tres enderecos):
+
+  0  func main:
+  1  t1 = input
+  2  n = t1
+  3  soma = 0
+  4  i = 1
+  5  L1:
+  6  t2 = i <= n
+  7  if_false t2 goto L2
+  8  t3 = soma + i
+  9  soma = t3
+ 10  t4 = i + 1
+ 11  i = t4
+ 12  goto L1
+ 13  L2:
+ 14  output soma
+ 15  end_func main
+
