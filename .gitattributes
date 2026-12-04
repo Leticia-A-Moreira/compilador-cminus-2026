@@ -1,0 +1,12 @@
+# Quebras de linha
+#
+# O repositorio guarda sempre LF. No Windows o Git pode converter os arquivos
+# para CRLF na pasta de trabalho, e isso atrapalha scripts e o Makefile.
+# Os tipos listados abaixo ficam com LF em qualquer maquina.
+
+* text=auto
+
+Makefile   text eol=lf
+*.sh       text eol=lf
+*.l        text eol=lf
+*.y        text eol=lf
